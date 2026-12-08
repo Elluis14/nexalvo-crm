@@ -1,0 +1,119 @@
+/* NEXALVO - TARJETAS EXPANDIBLES V1 */
+
+#cards {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: start !important;
+  gap: 18px !important;
+  width: 100% !important;
+}
+
+#cards > .nx-request-card {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  overflow-wrap: anywhere;
+  border: 1px solid #d9e5eb;
+  border-radius: 12px;
+  background: white;
+}
+
+/* Ocultar contenido cuando está contraída */
+
+#cards > .nx-request-card:not(.nx-expanded)
+  > :not(.nx-card-head) {
+  display: none !important;
+}
+
+/* Encabezado compacto */
+
+.nx-card-head {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  background: #f4f8fb;
+  border: 0;
+  border-radius: 10px;
+  color: #092f5e;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nx-card-head:hover {
+  background: #e6f5f5;
+}
+
+.nx-card-head:focus-visible {
+  outline: 3px solid #00aaad;
+  outline-offset: 2px;
+}
+
+.nx-card-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.nx-card-meta {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #64768a;
+}
+
+.nx-card-action {
+  display: block;
+  margin-top: 10px;
+  color: #008b91;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Solicitud seleccionada */
+
+#cards > .nx-request-card.nx-expanded {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 16px !important;
+  border: 2px solid #00aaad;
+  box-shadow: 0 7px 24px rgba(9, 47, 94, .08);
+}
+
+#cards > .nx-expanded > .nx-card-head {
+  margin-bottom: 20px;
+  background: #e6f5f5;
+}
+
+#cards > .nx-expanded input,
+#cards > .nx-expanded select,
+#cards > .nx-expanded textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Dispositivos móviles */
+
+@media (max-width: 800px) {
+  #cards {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  #cards > .nx-request-card.nx-expanded {
+    padding: 10px !important;
+  }
+
+  .nx-card-head {
+    padding: 12px;
+  }
+
+  .nx-card-title {
+    font-size: 14px;
+  }
+}

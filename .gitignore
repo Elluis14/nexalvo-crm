@@ -1,0 +1,20 @@
+# Nexalvo CRM — mantener fuera del repositorio
+node_modules/
+.env
+.env.*
+!.env.example
+backups/
+drafts/
+*.bak
+*.bak_*
+*.backup
+*.backup-*
+*.pre-*
+*.respaldo_*
+*.log
+*.zip
+*.dump
+*.sqlite
+*.sqlite3
+*.sql.gz
+.DS_Store

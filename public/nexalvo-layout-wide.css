@@ -1,0 +1,286 @@
+
+/* ===============================================
+   NEXALVO INDUSTRIAL
+   CRM - DISTRIBUCION AMPLIA
+   =============================================== */
+
+html {
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Contenedores principales */
+
+@media (min-width: 901px) {
+
+  body > main,
+  body > .container,
+  body > .contenedor,
+  main.container,
+  main.contenedor,
+  #admin,
+  #admin-container,
+  .admin-container {
+    width: min(96%, 1500px) !important;
+    max-width: 1500px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+}
+
+/* Tarjetas y formularios */
+
+main,
+section,
+article,
+.box,
+.card,
+.panel {
+  min-width: 0;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Ajustes para pantallas pequeñas */
+
+@media (max-width: 900px) {
+
+  body > main,
+  body > .container,
+  body > .contenedor,
+  main.container,
+  main.contenedor,
+  #admin,
+  #admin-container,
+  .admin-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+
+}
+
+/* Evita que imágenes desborden */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* =============================================
+   NEXALVO CRM - CORRECCION ANCHO PRINCIPAL V3
+   ============================================= */
+
+/* Contenedor principal identificado */
+
+body > main {
+  width: calc(100% - 48px) !important;
+  max-width: 1600px !important;
+  margin: 24px auto !important;
+  padding: 0 !important;
+}
+
+/* Dashboard administrativo */
+
+#dashboard,
+#sectionSolicitudes,
+#sectionAgenda,
+#sectionEmpresas {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* Tarjetas de solicitudes */
+
+#cards,
+#pendientesLista,
+#empresasLista {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Distribucion en escritorio */
+
+@media (min-width: 1100px) {
+
+  #cards {
+    display: grid !important;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+    align-items: start;
+    gap: 24px !important;
+  }
+
+  #cards > * {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+}
+
+/* Tablet y celular */
+
+@media (max-width: 1099px) {
+
+  #cards {
+    display: grid !important;
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  body > main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 10px auto !important;
+    padding: 0 12px !important;
+  }
+
+  #dashboard,
+  #sectionSolicitudes,
+  #sectionAgenda,
+  #sectionEmpresas {
+    min-width: 0 !important;
+  }
+
+  #cards > *,
+  #pendientesLista > *,
+  #empresasLista > * {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+}
+
+
+
+/* ================================================
+   NEXALVO_INNER_LAYOUT_V4
+   CONTENEDORES INTERNOS DE COTIZACIONES
+   ================================================ */
+
+#cards > .nx-request-card.nx-expanded {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* Contenido directo de la solicitud expandida */
+
+#cards > .nx-expanded > :not(.nx-card-head) {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Paneles y tarjetas internas */
+
+#cards > .nx-expanded .box,
+#cards > .nx-expanded .card,
+#cards > .nx-expanded .panel,
+#cards > .nx-expanded .cards {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* El formulario corporativo ocupa el espacio útil */
+
+#cards > .nx-expanded .nx-wizard {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* Pestañas profesionales en escritorio */
+
+#cards > .nx-expanded .nx-wizard-tabs {
+  display: grid !important;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  gap: 10px !important;
+}
+
+#cards > .nx-expanded .nx-wizard-tab {
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+/* Campos adaptables */
+
+#cards > .nx-expanded input:not([type="checkbox"]),
+#cards > .nx-expanded select,
+#cards > .nx-expanded textarea {
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Tablets */
+
+@media (max-width: 900px) {
+  #cards > .nx-expanded .nx-wizard-panel.activo {
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+
+  #cards > .nx-expanded {
+    padding: 10px !important;
+  }
+
+  #cards > .nx-expanded .nx-wizard-tabs {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  #cards > .nx-expanded .nx-wizard-tab {
+    font-size: 12px !important;
+    padding: 10px 6px !important;
+  }
+
+  #cards > .nx-expanded .nx-wizard-panel.activo {
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+    padding: 12px !important;
+  }
+}

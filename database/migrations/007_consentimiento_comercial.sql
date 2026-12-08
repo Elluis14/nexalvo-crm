@@ -1,0 +1,17 @@
+
+BEGIN;
+
+ALTER TABLE solicitudes
+ADD COLUMN IF NOT EXISTS
+marketing_consent BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE solicitudes
+ADD COLUMN IF NOT EXISTS
+marketing_consent_at TIMESTAMPTZ;
+
+ALTER TABLE solicitudes
+ADD COLUMN IF NOT EXISTS
+privacy_notice_version VARCHAR(32);
+
+COMMIT;
+

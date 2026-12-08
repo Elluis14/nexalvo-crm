@@ -1,0 +1,1 @@
+const bcrypt=require('bcryptjs');const pw=process.argv[2];if(!pw||pw.length<14){console.error('Uso: npm run hash -- "contraseña larga (14+ caracteres)"');process.exit(1)}console.log(bcrypt.hashSync(pw,12));

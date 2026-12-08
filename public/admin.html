@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Nexalvo CRM | Administración</title>
+
+  <link rel="icon" href="/assets/nexalvo-icon.png">
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="/nexalvo-layout-wide.css">
+  <link rel="stylesheet" href="/nexalvo-tarjetas.css?v=1">
+</head>
+
+<body>
+
+  <header>
+    <img src="/assets/nexalvo-icon.png" width="46" alt="Nexalvo">
+
+    <div>
+      <b>NEXALVO</b>
+      <small>CRM · ADMINISTRACIÓN PRIVADA</small>
+    </div>
+
+    <button id="logout" hidden>Salir</button>
+  </header>
+
+  <main>
+
+    <!-- INICIO DE SESIÓN -->
+
+    <section id="loginPane" class="box">
+
+      <h1>Acceso privado</h1>
+
+      <p>
+        Solo personal autorizado.
+        Las tarifas no se publican en el sitio.
+      </p>
+
+      <form id="loginForm">
+
+        <label>
+          Correo de administrador
+          <input
+            type="email"
+            id="loginEmail"
+            required
+            autocomplete="username"
+          >
+        </label>
+
+        <label>
+          Contraseña
+          <input
+            type="password"
+            id="loginPassword"
+            required
+            autocomplete="current-password"
+          >
+        </label>
+
+        <button type="submit">Iniciar sesión</button>
+
+      </form>
+
+      <p id="loginMsg" role="status"></p>
+    </section>
+
+    <!-- PANEL ADMINISTRATIVO -->
+
+    <section id="dashboard" hidden>
+
+      <div class="intro">
+        <h1>Panel administrativo Nexalvo</h1>
+        <span>Información confidencial · Uso interno</span>
+      </div>
+
+      <!-- NAVEGACIÓN -->
+
+      <nav class="crm-nav" aria-label="Módulos del CRM">
+
+        <button
+          type="button"
+          id="tabSolicitudes"
+          class="crm-tab active"
+          aria-controls="sectionSolicitudes"
+          aria-selected="true"
+        >
+          📋 Solicitudes y cotizaciones
+        </button>
+
+        <button
+          type="button"
+          id="tabAgenda"
+          class="crm-tab"
+          aria-controls="sectionAgenda"
+          aria-selected="false"
+        >
+          📅 Agenda de capacitaciones
+        </button>
+
+        <button
+          type="button"
+          id="tabEmpresas"
+          class="crm-tab"
+          aria-controls="sectionEmpresas"
+          aria-selected="false"
+        >
+          🏢 Empresas y clientes
+        </button>
+
+      </nav>
+
+      <!-- SOLICITUDES Y COTIZACIONES -->
+
+      <section id="sectionSolicitudes">
+
+        <h2>Solicitudes y oportunidades</h2>
+
+        <!-- PANEL CENTRAL DE SEGUIMIENTO -->
+
+        <div class="box" id="seguimientoPendientes">
+
+          <h3>📞 Seguimientos comerciales pendientes</h3>
+
+          <p>
+            Consulta las próximas actividades y los seguimientos vencidos.
+          </p>
+
+          <div class="toolbar">
+            <button type="button" id="pendientesActualizar">
+              Actualizar seguimientos
+            </button>
+          </div>
+
+          <div id="pendientesResumen"></div>
+
+          <p id="pendientesMsg" role="status"></p>
+
+          <div id="pendientesLista" class="cards"></div>
+
+        </div>
+
+
+        <div class="toolbar">
+
+          <label>
+            Estado
+            <select id="filter">
+              <option value="">Todos</option>
+              <option value="nuevo">Nuevo</option>
+              <option value="contactado">Contactado</option>
+              <option value="cotizado">Cotizado</option>
+              <option value="negociacion">Negociación</option>
+              <option value="ganado">Ganado</option>
+              <option value="perdido">Perdido</option>
+            </select>
+          </label>
+
+          <button type="button" id="refresh">
+            Actualizar
+          </button>
+
+        </div>
+
+        <p id="dashboardMsg" role="status"></p>
+
+        <div id="cards" class="cards"></div>
+
+      </section>
+
+      <!-- AGENDA DE CAPACITACIONES -->
+
+      <section id="sectionAgenda" hidden>
+
+<!-- ===================================== -->
+<!-- CALENDARIO VISUAL DE CAPACITACIONES -->
+<!-- ===================================== -->
+
+<div class="training-calendar" id="trainingCalendar">
+
+  <div class="calendar-header">
+
+    <h3 id="calendarTitle">Calendario de capacitaciones</h3>
+
+    <div class="calendar-controls">
+
+      <button type="button" id="calendarPrev">
+        ← Anterior
+      </button>
+
+      <button type="button" id="calendarToday">
+        Hoy
+      </button>
+
+      <button type="button" id="calendarNext">
+        Siguiente →
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="calendar-weekdays" aria-hidden="true">
+    <span>Lun</span>
+    <span>Mar</span>
+    <span>Mié</span>
+    <span>Jue</span>
+    <span>Vie</span>
+    <span>Sáb</span>
+    <span>Dom</span>
+  </div>
+
+  <div
+    class="calendar-grid"
+    id="calendarGrid"
+    aria-label="Capacitaciones del mes"
+  ></div>
+
+  <div class="calendar-legend">
+
+    <span>
+      <i class="legend-programado"></i>
+      Programado
+    </span>
+
+    <span>
+      <i class="legend-confirmado"></i>
+      Confirmado
+    </span>
+
+    <span>
+      <i class="legend-realizado"></i>
+      Realizado
+    </span>
+
+    <span>
+      <i class="legend-cancelado"></i>
+      Cancelado
+    </span>
+
+  </div>
+
+  <p id="calendarMsg" role="status"></p>
+
+</div>
+
+
+        <h2>Agenda de capacitaciones</h2>
+
+        <p>
+          Programa y administra los cursos
+          contratados por nuestros clientes.
+        </p>
+
+        <div class="box">
+
+          <h3>Programar capacitación</h3>
+
+          <form id="trainingForm">
+
+            <label>
+              Solicitud del cliente
+              <select id="trainingSolicitud" required>
+                <option value="">Selecciona una solicitud</option>
+              </select>
+            </label>
+
+            <label>
+              Fecha de capacitación
+              <input type="date" id="trainingFecha" required>
+            </label>
+
+            <label>
+              Hora de inicio
+              <input type="time" id="trainingInicio" required>
+            </label>
+
+            <label>
+              Hora de finalización
+              <input type="time" id="trainingFin" required>
+            </label>
+
+            <label>
+              Instructor
+              <input
+                type="text"
+                id="trainingInstructor"
+                maxlength="120"
+                placeholder="Nombre del instructor"
+              >
+            </label>
+
+            <label>
+              Ubicación
+              <input
+                type="text"
+                id="trainingUbicacion"
+                maxlength="200"
+                placeholder="Instalaciones del cliente"
+              >
+            </label>
+
+            <label>
+              Modalidad
+              <select id="trainingModalidad">
+                <option value="presencial">Presencial</option>
+                <option value="virtual">Virtual</option>
+                <option value="hibrida">Híbrida</option>
+              </select>
+            </label>
+
+            <label>
+              Estado
+              <select id="trainingEstado">
+                <option value="programado">Programado</option>
+                <option value="confirmado">Confirmado</option>
+                <option value="realizado">Realizado</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+            </label>
+
+            <label>
+              Observaciones
+              <textarea
+                id="trainingObservaciones"
+                maxlength="4000"
+                placeholder="Información adicional de la capacitación"
+              ></textarea>
+            </label>
+
+            <button type="submit" id="trainingSave">
+              Guardar capacitación
+            </button>
+
+          </form>
+
+          <p id="trainingFormMsg" role="status"></p>
+
+        </div>
+
+        <!-- LISTADO DE CAPACITACIONES -->
+
+        <div class="agenda-list">
+
+          <h3>Capacitaciones programadas</h3>
+
+          <button type="button" id="trainingRefresh">
+            Actualizar agenda
+          </button>
+
+          <p id="trainingListMsg" role="status"></p>
+
+          <div id="trainingCards" class="cards"></div>
+
+        </div>
+
+      </section>
+
+      <!-- GESTIÓN DE EMPRESAS Y CLIENTES -->
+
+      <section id="sectionEmpresas" hidden>
+
+        <h2>🏢 Gestión de empresas y clientes</h2>
+
+        <p>
+          Administra los expedientes empresariales de Nexalvo Industrial.
+        </p>
+
+        <!-- FORMULARIO DE EMPRESAS -->
+
+        <div class="box">
+
+          <h3 id="empresaFormTitulo">Registrar empresa</h3>
+
+          <form id="empresaForm">
+
+            <input type="hidden" id="empresaId">
+
+            <label>
+              Nombre comercial *
+              <input
+                type="text"
+                id="empresaNombre"
+                maxlength="150"
+                required
+                placeholder="Nombre de la empresa"
+              >
+            </label>
+
+            <label>
+              Razón social
+              <input
+                type="text"
+                id="empresaRazon"
+                maxlength="200"
+                placeholder="Razón social"
+              >
+            </label>
+
+            <label>
+              RFC
+              <input
+                type="text"
+                id="empresaRFC"
+                maxlength="13"
+                placeholder="RFC de la empresa"
+              >
+            </label>
+
+            <label>
+              Sector industrial
+              <input
+                type="text"
+                id="empresaSector"
+                maxlength="100"
+                placeholder="Automotriz, manufactura, logística..."
+              >
+            </label>
+
+            <label>
+              Teléfono
+              <input
+                type="tel"
+                id="empresaTelefono"
+                maxlength="30"
+                placeholder="Teléfono empresarial"
+              >
+            </label>
+
+            <label>
+              Dirección
+              <input
+                type="text"
+                id="empresaDireccion"
+                maxlength="250"
+                placeholder="Domicilio de la empresa"
+              >
+            </label>
+
+            <label>
+              Sitio web
+              <input
+                type="text"
+                id="empresaWeb"
+                maxlength="200"
+                placeholder="https://ejemplo.com"
+              >
+            </label>
+
+            <label>
+              Estado comercial
+              <select id="empresaEstado">
+                <option value="prospecto">Prospecto</option>
+                <option value="cliente">Cliente</option>
+                <option value="inactivo">Inactivo</option>
+              </select>
+            </label>
+
+            <label>
+              Observaciones internas
+              <textarea
+                id="empresaObservaciones"
+                maxlength="4000"
+                placeholder="Información comercial y seguimiento"
+              ></textarea>
+            </label>
+
+            <div class="toolbar">
+
+              <button type="submit" id="empresaGuardar">
+                Guardar empresa
+              </button>
+
+              <button type="button" id="empresaCancelar">
+                Limpiar formulario
+              </button>
+
+            </div>
+
+          </form>
+
+          <p id="empresaFormMsg" role="status"></p>
+
+        </div>
+
+        <!-- DIRECTORIO EMPRESARIAL -->
+
+        <div class="box">
+
+          <h3>Directorio empresarial</h3>
+
+          <div class="toolbar">
+
+            <label>
+              Buscar empresa
+              <input
+                type="search"
+                id="empresaBuscar"
+                placeholder="Buscar por nombre"
+              >
+            </label>
+
+            <button type="button" id="empresaActualizar">
+              Actualizar directorio
+            </button>
+
+          </div>
+
+          <p id="empresasMsg" role="status"></p>
+
+          <div id="empresasLista" class="cards"></div>
+
+        </div>
+
+        <!-- EXPEDIENTE -->
+
+        <div class="box" id="empresaExpediente" hidden>
+
+          <h3>Expediente empresarial</h3>
+
+          <div id="empresaDetalle"></div>
+
+        </div>
+
+      </section>
+    </section>
+
+  </main>
+
+  <script src="/vinculaciones.js" defer></script>
+  <script src="/seguimiento.js" defer></script>
+  <script src="/cotizaciones-v2.js" defer></script>
+  <script src="/admin.js" defer></script>
+  <script src="/agenda.js" defer></script>
+
+  <script src="/calendario.js" defer></script>
+  <script src="/empresas.js" defer></script>
+  <script src="/contactos.js" defer></script>
+  <script src="/pendientes.js" defer></script>
+  <script src="/nexalvo-tarjetas.js?v=1" defer></script>
+</body>
+</html>
